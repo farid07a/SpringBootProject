@@ -1,0 +1,60 @@
+1- controller send request to --> ServiceLayer (userServiceAdmin) --> after service call getAllUsers().
+2- service getAllUsers() inside getAll() -> userRepository interface and call method findAll()
+3- logic of method "return userRepository.findAll().stream().map(userResponseForAdmin_converter::convert).collect(Collectors.toList());"
+4- Convert user to admin in service layer
+5 - return converted list admins to service
+6- private final userAdminService userAdmin_service; // this called because has @service o component
+       @GetMapping
+       public List<userForAdmin> getUsers() {
+
+           return userAdmin_service.getAllUsers();
+   //        return this.userRepository.findAll();
+       }
+7- controller get data from service and display it in Ui
+
+// Most Used Annotation Spring
+@Configuration
+to make a class that it will hold configuration of specific part of the application
+    ex:
+    class specific checks or class transaction can make @Configuration
+    @Configuration
+    class transaction{}
+
+@ComponentsScan
+it specifies which packages contain classes that are annotated
+its always used alongside the @Configuration annotation
+@Component
+make java class as a bean
+  - must annotated by component  for make spring as bean
+
+ @Autowired
+ Used with a constructor setter , getter
+ marking the annotated object as DI bean
+
+ @Bean
+ it is a method level annotation
+ spring call these methods when new instance of the return type is required
+@qualifier
+we use it along with @Autowired to provide the bean id or bean name we want to use in ambiguous situatio
+@Required
+is a method level annot and applied to the setter method of a been
+ indicated that the setter must be configured to be dependency injection with a value at configuration time
+ @Value
+ used for injection dependecy value into beans its compatible with constructor,setter and field injection also supports SpEL
+ @DependsOn
+ to make Spring initialize other beans before the annotated one
+ class has attribut object firstly instance the filed before the instance object
+ @Lookup
+
+ --@Primary
+ select primary class from many classes inherited by parent class
+ @Scope
+ @Profile
+ use profile with other Bean for test
+ @Import
+ indicate of one or more @Configuration classes to import
+ @ImportResource
+
+ @PropertySource
+ to use property file in the application
+ we can use it multiple times

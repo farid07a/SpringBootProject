@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<form method="post" th:object="${newUserById}" th:action="@{/users/dataSubmitFormHTML}">
+    <label for="id"> ID</label><br>
+    <input type="text" placeholder="Id user" th:field="*{id}"><br>
+    <label for="username">User Name:</label><br>
+    <input type="text" placeholder="Input username" th:field="*{username}"><br>
+    <label for="email">Input Email</label><br>
+    <input type="text" placeholder="input address mail" th:field="*{email}">
+    <br>
+    <input type="submit" value="click">
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!---->
+<!DOCTYPE html>
+<html >
+<head>
+    <link th:href="@{/style.css}" rel="stylesheet">
+</head>
+<body>
+
+<h1>A Fancy Table</h1>
+
+
+<div th:switch="${KeyOneStaff.NameStaff}">
+    <p th:case ="'soso'"> Sousou</p>
+    <p th:case ="'javaDev'">Developer </p>
+    <p th:case ="'amine'"> Amine</p>
+    <p th:case ="*"> No item Here </p>
+
+</div>
+
+<table>
+    <tr>
+        <th>Name Stuff</th>
+        <th>Company stuff</th>
+        <th>Salary</th>
+    </tr>
+
+
+    <tr>
+        <!--- ${KeyOneStaff.NameStaff} variable expression-->
+        <td th:text="${KeyOneStaff.NameStaff}" ></td>
+        <td th:text="${KeyOneStaff.TittleStaff}"></td>
+        <td th:text="${KeyOneStaff.StaffSalary}"></td>
+    </tr>
+
+    <!--------th:object take variable expression${KeyOneStaff} --------------->
+    <tr th:object="${KeyOneStaff}">
+        <!--------but when use object with var expression
+        we must to use selection expression "*{ }---------->
+        <td th:text="*{NameStaff}" ></td>
+        <td th:text="*{TittleStaff}"></td>
+        <td th:text="*{StaffSalary}"></td>
+    </tr>
+
+    <tr th:object="${KeyOneStaff}">
+        <!--------but when use object with var expression
+        we must to use selection expression "*{ }---------->
+        <td th:text="*{NameStaff}" ></td>
+        <td th:text="*{TittleStaff}"></td>
+        <td>
+            <p th:if="*{StaffSalary<100}"> Small salary</p>
+            <p th:unless="*{StaffSalary<100}"> Small salary</p>
+        </td>
+    </tr>
+
+    <tr>
+        <td th:text="${KeyOneStaff.NameStaff}"></td>
+        <td th:text="${KeyOneStaff.TittleStaff}"></td>
+        <td th:text="${KeyOneStaff.StaffSalary<500 ? 'Min Salary' : 'High Salary' }"></td>
+    </tr>
+</table>
+
+<div th:switch="${KeyOneStaff.NameStaff}">
+    <p th:case ="'soso'"> Sousou</p>
+    <p th:case ="'javaDev'">Developer </p>
+    <p th:case ="'amine'"> Amine</p>
+    <p th:case ="*"> No item Here </p>
+
+</div>
+<p th:text="${#strings.contains(KeyOneStaff.NameStaff,'dev')}"></p>
+
+</body>
+</html>
+
+

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <meta charset="UTF-8">
+    <title>Post Cours</title>
+</head>
+<body>
+<p>Form data</p>
+
+<form  method="post" th:object="${key_user}">
+    <label for="username">username </label><br>
+    <input type="text" placeholder="Input name" th:field="*{username}"><br>
+
+    <label for="email"> </label>
+    <input type="text" placeholder="email" th:field="*{email}"><br>
+
+    <input type="submit" value="click">
+
+
+</form>
+
+</body>
+</html>

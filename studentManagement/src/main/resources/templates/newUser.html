@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<p>Add New User </p>
+<!----we fill the object newUser get by method addNewUser in userController
+  and when click submit button call action method dataSubmitForm in user controller
+  and pass new user() object with user.username and user.email by input fields
+  in this form--->
+
+<form method="post" th:object="${newUser}" th:action="@{/users/dataSubmitFormHTML}">
+    <label for="username"> userName</label><br>
+    <br>
+    <input type="text" placeholder="Input user name" th:field="*{username}"><br>
+    <label for ="email"> email</label> <br>
+    <input type="text" placeholder="Input email" th:field="*{email}"><br>
+    <input type="submit" value="click">
+
+</form>
+</body>
+</html>

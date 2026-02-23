@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users List</title>
+</head>
+<body>
+<p>testing file view Users</p>
+
+<table border="1">
+    <tr>
+        <th>username</th>
+        <th>email</th>
+        <th>enable</th>
+    </tr>
+
+    <tr th:each="oneObjectUser : ${listUsers}">
+        <td th:text="${oneObjectUser.username}"></td>
+        <td th:text="${oneObjectUser.email}"></td>
+        <td th:text="${oneObjectUser.enable}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

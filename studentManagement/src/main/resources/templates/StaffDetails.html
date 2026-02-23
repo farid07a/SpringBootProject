@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Table</title>
+</head>
+<body>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Title</th>
+        <th>Salary</th>
+    </tr>
+    <!-- th:text="${stf.NameStaff}" variable expression -->
+
+    <tr>
+        <!-- th:text="${stf.NameStaff}" variable expression -->
+        <td th:text="${stf.NameStaff}"></td>
+        <td th:text="${stf.TittleStaff}"></td>
+        <td th:text="${stf.StaffSalary}"></td>
+    </tr>
+
+    <!-- <tr th:object="${stf}" selection expression -->
+    <tr th:object="${stf}">
+        <td th:text="*{NameStaff}"></td>
+        <td th:text="*{TittleStaff}"></td>
+        <td th:text="*{StaffSalary}"></td>
+    </tr>
+
+    <tr th:object="${stf}">
+        <td th:text="*{NameStaff}"></td>
+        <td th:text="*{TittleStaff}"></td>
+        <td>
+            <!-- p run only when condition is true-->
+            <p th:if="*{StaffSalary > 20}"> Not to Much </p>
+            <p th:unless ="*{StaffSalary > 20}"> Not to Much </p>
+        </td>
+    </tr>
+
+    <tr th:object="${stf}">
+        <td th:text="*{NameStaff}"></td>
+        <td th:text="*{TittleStaff}"></td>
+        <td>
+            <!-- p run only when condition is true-->
+            <p th:text="*{StaffSalary < 20  ? 'No enough' : 'StaffSalary' }"> Not to Much </p>
+        </td>
+    </tr>
+</table>
+
+    <div th:switch="${stf.NameStaff}">
+        <p th:case="'developer'"> Hello developer</p>
+        <p th:case="'ing'"> hello engineer</p>
+        <p th:case="'designer'"> hello designer</p>
+    </div>
+
+
+
+</body>
+</html>
